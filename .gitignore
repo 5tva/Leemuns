@@ -1,3 +1,7 @@
 .godot/
 .DS_Store
 __pycache__/
+quest/build/
+*.keystore
+*.jks
+Epic IDs.txt

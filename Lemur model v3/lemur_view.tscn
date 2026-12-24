@@ -1,0 +1,70 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://viewer.gd" id="1"]
+[ext_resource type="PackedScene" path="res://lemur_v3.glb" id="2"]
+[ext_resource type="Shader" path="res://lemur.gdshader" id="3"]
+[ext_resource type="Texture2D" path="res://fur.png" id="4"]
+
+[sub_resource type="ShaderMaterial" id="fur"]
+shader = ExtResource("3")
+shader_parameter/fur_color = Color(0.553, 0.522, 0.502, 1)
+shader_parameter/marking_color = Color(0.17, 0.155, 0.18, 1)
+shader_parameter/white_color = Color(0.945, 0.922, 0.878, 1)
+shader_parameter/fur_tex = ExtResource("4")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.615686, 0.690196, 0.741176, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.82, 0.9, 1, 1)
+ambient_light_energy = 0.42
+
+[sub_resource type="PlaneMesh" id="plane"]
+size = Vector2(60, 60)
+
+[sub_resource type="StandardMaterial3D" id="grass"]
+albedo_color = Color(0.333333, 0.466667, 0.415686, 1)
+metallic_specular = 0.0
+
+[node name="LemurView" type="Node3D"]
+script = ExtResource("1")
+
+[node name="LemurModel" parent="." instance=ExtResource("2")]
+
+[node name="Lemur" parent="LemurModel" index="0"]
+material_override = SubResource("fur")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("plane")
+material_override = SubResource("grass")
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="Lights"]
+rotation = Vector3(-0.802851, -0.663225, 0)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 0.72
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_normal_bias = 0.6
+shadow_blur = 1.5
+directional_shadow_mode = 0
+directional_shadow_max_distance = 8.0
+
+[node name="Fill" type="DirectionalLight3D" parent="Lights"]
+rotation = Vector3(-0.349066, 1.22173, 0)
+light_color = Color(0.8, 0.9, 1, 1)
+light_energy = 0.22
+
+[node name="Back" type="DirectionalLight3D" parent="Lights"]
+rotation = Vector3(-0.610865, 2.96706, 0)
+light_energy = 0.24
+
+[node name="Camera" type="Camera3D" parent="."]
+fov = 26.0
+near = 0.05
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[editable path="LemurModel"]

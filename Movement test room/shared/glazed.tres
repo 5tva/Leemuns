@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shared/glazed.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://shared/strokes_stone.png" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/sheen = Color(0.85, 0.93, 1, 1)
+shader_parameter/strokes = ExtResource("2")
+shader_parameter/strength = 0.35

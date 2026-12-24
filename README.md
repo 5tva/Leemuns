@@ -1,9 +1,13 @@
-# Leemuns lemur
+# Leemuns
 
-- `lemur.tscn` is the lemur. Drop it in a scene. Set **Fur Color** and **Marking Color** in the Inspector.
-- `viewer.tscn` shows him moving. Press Play, drag to spin, scroll to zoom.
-- `lemur.gd`: `reach("Left", transform)` puts a hand somewhere and the arm follows. `turn("Head", angles)` turns a joint.
-- `lemur_life.gd`: blinking, glances, ear twitches, breathing, tail sway, and the ears, tongue and tail reacting to movement. `amount` sets how strong it is; turn `move_tail` off while a tail ability is using the tail.
-- `moves.gd` is only the demo routine for the viewer.
+A lemur game for Quest, made in Godot 4.8. The project has stopped; this is everything that was kept.
+Each folder is its own Godot project:
 
-`source/` holds the scripts that made him. To rebuild `lemur.glb` with his joints: `python source/rig.py source/lemur_v3.glb lemur.glb` (needs numpy, scipy and scikit-image).
+- `Movement test room/`: the last version of the game, with the movement, the tail and the settings board. `NOTES.md` says where it stands. This is the source of release v0.3.0.
+- `Tail grab/`: the tail ability on its own, with a small room to try it. Start with `READY.md`.
+- `Lemur polished/`: the newest lemur, with longer arms and clean joints.
+- `Lemur animated/`: the lemur before that, and the scripts that rigged him.
+- `Lemur model v3/`: the lemur without joints.
+
+The Quest builds are under [Releases](https://github.com/5tva/Leemuns/releases).
+The earlier savanna game is not in here.

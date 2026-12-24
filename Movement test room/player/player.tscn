@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/lemur_body.gd" id="body"]
+[ext_resource type="Script" path="res://player/vr_controls.gd" id="vr"]
+[ext_resource type="Shader" path="res://player/comfort_view.gdshader" id="shade"]
+[ext_resource type="Script" path="res://player/comfort_view.gd" id="comfort"]
+[ext_resource type="Script" path="res://player/pc_controls.gd" id="pc"]
+[ext_resource type="Script" path="res://player/hand_bumper.gd" id="bumper"]
+[ext_resource type="Script" path="res://player/hand_sounds.gd" id="sounds"]
+[ext_resource type="AudioStream" path="res://audio/pat.wav" id="pat"]
+[ext_resource type="Script" path="res://player/lemur_look.gd" id="look"]
+[ext_resource type="PackedScene" path="res://lemur/lemur.tscn" id="lemur"]
+[ext_resource type="Script" path="res://tail_grab/tail_grab.gd" id="tail_grab"]
+
+[sub_resource type="SphereShape3D" id="head"]
+radius = 0.13
+
+[sub_resource type="CapsuleShape3D" id="torso"]
+radius = 0.12
+height = 0.55
+
+[sub_resource type="ShaderMaterial" id="shade_material"]
+render_priority = 127
+shader = ExtResource("shade")
+shader_parameter/closed = 0.0
+shader_parameter/blink = 0.0
+
+[sub_resource type="SphereMesh" id="shade_mesh"]
+radius = 0.3
+height = 0.6
+radial_segments = 24
+rings = 12
+
+[sub_resource type="SphereShape3D" id="paw"]
+radius = 0.09
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 2
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = ExtResource("body")
+
+[node name="HeadShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("head")
+
+[node name="BodyShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("torso")
+
+[node name="VrControls" type="XROrigin3D" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("vr")
+body = NodePath("..")
+
+[node name="Camera" type="XRCamera3D" parent="VrControls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+near = 0.03
+far = 200.0
+
+[node name="ComfortView" type="MeshInstance3D" parent="VrControls/Camera" node_paths=PackedStringArray("body")]
+visible = false
+material_override = SubResource("shade_material")
+cast_shadow = 0
+mesh = SubResource("shade_mesh")
+script = ExtResource("comfort")
+body = NodePath("../../..")
+
+[node name="LeftHand" type="XRController3D" parent="VrControls"]
+tracker = &"left_hand"
+pose = &"grip"
+
+[node name="RightHand" type="XRController3D" parent="VrControls"]
+tracker = &"right_hand"
+pose = &"grip"
+
+[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("look")
+body = NodePath("..")
+
+[node name="Lemur" parent="Look" instance=ExtResource("lemur")]
+
+[node name="PcControls" type="Node3D" parent="." node_paths=PackedStringArray("body", "look")]
+script = ExtResource("pc")
+body = NodePath("..")
+look = NodePath("../Look")
+
+[node name="Eyes" type="Camera3D" parent="PcControls"]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+fov = 85.0
+near = 0.03
+far = 200.0
+
+[node name="Chase" type="Camera3D" parent="PcControls"]
+physics_interpolation_mode = 2
+fov = 65.0
+near = 0.05
+far = 200.0
+
+[node name="LeftBumper" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("body")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("bumper")
+body = NodePath("..")
+
+[node name="Shape" type="CollisionShape3D" parent="LeftBumper"]
+shape = SubResource("paw")
+
+[node name="RightBumper" type="AnimatableBody3D" parent="." node_paths=PackedStringArray("body")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("bumper")
+body = NodePath("..")
+hand_index = 1
+
+[node name="Shape" type="CollisionShape3D" parent="RightBumper"]
+shape = SubResource("paw")
+
+[node name="HandSounds" type="Node3D" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("sounds")
+body = NodePath("..")
+
+[node name="Left" type="AudioStreamPlayer3D" parent="HandSounds"]
+top_level = true
+stream = ExtResource("pat")
+unit_size = 4.0
+
+[node name="Right" type="AudioStreamPlayer3D" parent="HandSounds"]
+top_level = true
+stream = ExtResource("pat")
+unit_size = 4.0
+
+[node name="TailGrab" type="Node" parent="."]
+script = ExtResource("tail_grab")

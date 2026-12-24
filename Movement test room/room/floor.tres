@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://room/floor.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://room/floor_shade.png" id="2"]
+[ext_resource type="Texture2D" path="res://shared/strokes_stone.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/shade = ExtResource("2")
+shader_parameter/strokes = ExtResource("3")
+shader_parameter/size = Vector2(42, 30)
